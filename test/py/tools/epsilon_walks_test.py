@@ -550,6 +550,32 @@ def test_a_missing_origin_is_found_by_bracketing_rather_than_by_sweeping() -> No
     assert reskin_names(storage, {custom}, stock, local_only=False) == {custom: f"epsilon/reskin/wanted/{custom}.wmo"}
 
 
+class OldestOnDisk(HeadStorage):
+    """An install holding only the oldest retail root, with newer ones on the service."""
+
+    def holds_locally(self, file_id: int) -> bool:
+        return file_id == 10
+
+    def read(self, file_id: int, *, local_only: bool = False) -> bytes | None:
+        if local_only and file_id != 10:
+            return None
+        return self.files.get(file_id)
+
+
+@pytest.mark.parametrize("wanted", [30, 35])
+def test_an_origin_newer_than_the_install_is_climbed_to(monkeypatch: pytest.MonkeyPatch, wanted: int) -> None:
+    """Nothing on disk bounds it from above, so the search climbs until the
+    ids pass the wanted one, whether or not any root declared it."""
+    monkeypatch.setattr(epsilon_walks, "CLIMB_STEP", 1)
+    custom = FLOOR + 5
+    roots = (10, 20, 30, 40, 50, 60)
+    storage = OldestOnDisk({**{fid: world_model(fid) for fid in roots}, custom: world_model(wanted)}, cap=4096)
+    names = reskin_names(storage, {custom}, {fid: f"World/WMO/Root{fid}.wmo" for fid in roots}, local_only=False)
+    assert names == ({custom: f"epsilon/reskin/root30/{custom}.wmo"} if wanted == 30 else {})
+    # The custom file itself, then 20 and 30, then 40 only where 30 was not it.
+    assert storage.heads == (3 if wanted == 30 else 4)
+
+
 def test_bracketing_never_runs_on_a_local_only_pass() -> None:
     """It is a network search by construction; without one there is nothing to
     search."""

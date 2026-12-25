@@ -32,6 +32,7 @@ import struct
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
+from statistics import median
 from typing import TYPE_CHECKING
 
 from epsilon_names import ICON_DIRECTORY
@@ -455,6 +456,39 @@ def world_model_id(raw: bytes | None) -> int | None:
     return None
 
 
+CLIMB_STEP = 500
+"""How many roots past the newest one on disk are asked for at a time."""
+
+
+def _climbed_retail(storage: Reads, above: list[int], wanted: set[int]) -> dict[int, int]:
+    """Retail roots for the ids higher than any the install holds.
+
+    Nothing on disk bounds these from above, and what lies past the newest root
+    held is most of the retail set. So the far bound is found on the way up: the
+    id tracks file id, which means a step whose ids have passed the wanted ones
+    is the last that could have held them.
+
+    Args:
+        storage: the opened storage.
+        above: every retail root past the newest one held, lowest file id first.
+        wanted: the ids still to place.
+
+    Returns:
+        Id to retail file id, for those found.
+    """
+    found: dict[int, int] = {}
+    for start in range(0, len(above), CLIMB_STEP):
+        step = above[start : start + CLIMB_STEP]
+        raws = heads_of(storage, step, label="reskin: newer retail", local_only=False)
+        declared = {fid: got for fid, raw in raws.items() if (got := world_model_id(raw)) is not None}
+        for fid, got in sorted(declared.items()):
+            if got in wanted:
+                found.setdefault(got, fid)
+        if wanted <= found.keys() or (declared and median(declared.values()) > max(wanted)):
+            break
+    return found
+
+
 def _bracketed_retail(
     storage: Reads,
     roots: list[int],
@@ -469,7 +503,8 @@ def _bracketed_retail(
     Reading all fifty thousand roots to find a handful is a poor trade, and it
     is unnecessary: the id tracks file id closely enough that the ids either
     side of a missing one bracket the region it must live in. Measured, that
-    narrows the search by an order of magnitude and still finds every one.
+    narrows the search by an order of magnitude and still finds every one. An
+    id past the highest on disk has only one side, and is climbed to instead.
 
     Args:
         storage: the opened storage.
@@ -486,25 +521,28 @@ def _bracketed_retail(
         return {}
     ordered = sorted(known)
     seen = set(known.values())
+    past = {target for target in wanted if target > ordered[-1]}
     candidates: set[int] = set()
-    for target in wanted:
+    for target in wanted - past:
         at = bisect.bisect_left(ordered, target)
         low = known[ordered[at - 1]] if at else min(seen)
-        high = known[ordered[at]] if at < len(ordered) else max(seen)
+        high = known[ordered[at]]
         low, high = min(low, high), max(low, high)
         candidates.update(f for f in roots if low <= f <= high and f not in seen)
-    if not candidates:
-        return {}
     print(
         f"  reskin: {len(wanted)} ids are not on disk; {len(candidates):,} "
         f"retail roots bracket them, of {len(roots) - len(seen):,} unread"
     )
-    raws = heads_of(storage, sorted(candidates), label="reskin: retail (network)", local_only=False)
     found: dict[int, int] = {}
-    for fid, raw in raws.items():
-        got = world_model_id(raw)
-        if got in wanted:
-            found.setdefault(got, fid)
+    if candidates:
+        raws = heads_of(storage, sorted(candidates), label="reskin: retail (network)", local_only=False)
+        for fid, raw in raws.items():
+            got = world_model_id(raw)
+            if got in wanted:
+                found.setdefault(got, fid)
+    if past:
+        newest = known[ordered[-1]]
+        found |= _climbed_retail(storage, sorted(f for f in roots if f > newest and f not in seen), past)
     print(f"  reskin: {len(found)} of {len(wanted)} placed")
     return found
 

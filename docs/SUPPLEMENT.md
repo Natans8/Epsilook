@@ -20,7 +20,7 @@ meaningless on screen.
 
 | bound                                     | value      |
 |-------------------------------------------|------------|
-| files the client adds, above the id floor | 128,476    |
+| files the client adds, above the id floor | 132,485    |
 | the floor a supplement may not name below | 18,000,000 |
 | named by the current routes               | §6         |
 
@@ -133,7 +133,7 @@ flowchart TD
     }
 
     START(["uv run python tools/supplement.py"]) --> MODE{"may it reach<br/>the network?"}
-    MODE -->|"default: no"| LOCAL["reads only what the install holds<br/>91.8%, and DIFFERENT names, not fewer"]
+    MODE -->|"default: no"| LOCAL["reads only what the install holds<br/>91.9%, and DIFFERENT names, not fewer"]
     MODE -->|"--network"| NET["also opens what the install lacks,<br/>from the client's own service"]
 
     LOCAL --> R1
@@ -191,8 +191,8 @@ uv run python tools/supplement.py --only models
 
 **The walks read the installation first and refuse the network by default.** The install holds under half the files a
 walk wants — a client's own additions are the least-cached part of any install, because they download on demand — but
-coverage saturates: local-only reaches 116,072 names against the full run's 118,294, for a fraction of the requests and
-in seconds rather than minutes. That is what makes iterating on a rule cheap.
+a local-only run still reaches 121,799 names against the full run's 131,515, with no requests and in seconds rather than
+minutes. That is what makes iterating on a rule cheap.
 
 **A run whose output is going to be vendored must pass `--network`.** A local-only walk does not merely find fewer
 names, it finds *different* ones. A derived path names the parent that refers to the file, and where several parents
@@ -206,29 +206,34 @@ uv run python tools/supplement.py --diff                # the run to iterate wit
 ```
 
 Nothing here ever needs a full content download, and in particular it never downloads an archive index: **the client
-keeps its own copy of every one of them**, and a full run located 48,605 of 48,605 wanted files from those without
-asking the service anything. What remains is one small ranged request per file, which is what the walk's own progress
-counts.
+keeps its own copy of every one of them**, and a full run's widest pass located 43,898 of 43,898 wanted files from those
+without asking the service anything. What remains is one small ranged request per file, which is what the walk's own
+progress counts.
 
-**`--network` is a deliberate act, not a faster default.** It makes tens of thousands of requests to a service somebody
-else runs for players, so the walk prints how many files it is about to ask for before it asks for any of them. Run it
-when a result is going to be vendored; do not leave it running in the background out of habit. Everything it fetches is
-cached under `.cache/casc/`, so a second run costs nothing.
+**`--network` is a deliberate act, not a faster default.** From an empty cache it makes tens of thousands of requests to
+a service somebody else runs for players, so run it when a result is going to be vendored and do not leave it running in
+the background out of habit. Everything it fetches is kept under `.cache/casc/` by its content, the capped heads
+included, so a run after a client update asks only for what that update brought, and a run that dies partway picks up
+where it stopped.
+
+> ⚠ The count each pass prints before it starts is of the files **the install** lacks. Those already kept are read from
+> the cache, so it is a ceiling on the requests rather than their number.
 
 ## 4. The catalogue the client ships
 
-**`objects` names roughly three quarters of everything the supplement carries, and it used to cost an evening in game.**
-It no longer does. The client ships its own `id;name` list as an ordinary file in its storage, and that file is where
-the client API reads from:
+**`objects` names nearly two thirds of everything the supplement carries, and it used to cost an evening in game.** It
+no longer does. The client ships its own `id;name` list as an ordinary file in its storage, and that file is where the
+client API reads from:
 
 | file id    |    rows | what it names                                            |
 |------------|--------:|----------------------------------------------------------|
-| `23200000` | 166,671 | models and world models — what `objects` reads           |
+| `23200000` | 175,318 | models and world models — what `objects` reads           |
 | `23200001` | 194,720 | sounds; names one id the listfile lacks, below the floor |
 
-**It is the same catalogue, not a second opinion.** Measured against a captured `/edump gob` walk: the identical 166,671
-ids, agreeing on **166,670** of them. The single row that differs is the shipped file being *right* — the walk returns
-`Катапульта` through the addon's chat layer as mojibake, and reading the bytes skips the round trip that mangles it.
+**It is the same catalogue, not a second opinion.** Measured against a walk of `GODI_Get` over the running client: all
+179,595 displays it lists point at the file the client's own table gives them, under the name this file gives it. The
+two spell a name apart in one way, since the file has Windows line ends and the walk hands each name back with the
+carriage return still on it.
 
 So the route reads the file, and falls back to a live capture and then a saved copy only if it cannot. **Nothing in this
 procedure now requires anybody to log in.**
@@ -237,10 +242,10 @@ procedure now requires anybody to log in.**
 > long as the walk was the only source — that is why the warning about the addon clearing its section between dumps
 > mattered, and why it no longer does.
 
-**A capture will not name more than the shipped file does, and neither reaches everything.** Both hold 166,671 entries
-while `GameObjectDisplayInfo` carries 167,376 distinct file ids: **705 are in the table and absent from the catalogue**,
-692 of them otherwise unnamed. **That is a data limit, not an API one** — the ceiling is baked into the file the client
-ships, so no way of reading it will produce those names.
+**A capture will not name more than the shipped file does, and neither reaches everything.** The file holds 175,318
+entries while `GameObjectDisplayInfo` carries 175,870 distinct file ids: **552 are in the table and absent from the
+catalogue**, 282 of them named by no other route either. **That is a data limit, not an API one** — the ceiling is baked
+into the file the client ships, so no way of reading it will produce those names.
 
 ## 5. Verifying
 
@@ -278,30 +283,28 @@ classification says which route would go there.
 uv run python tools/supplement.py --coverage
 ```
 
-A `--network` run reaches **127,245 of the 128,476 custom files, 99.0%**, leaving 1,231:
+A `--network` run reaches **131,488 of the 132,485 custom files, 99.2%**, leaving 997:
 
-| kind                    | count | what could reach it                 |
-|-------------------------|------:|-------------------------------------|
-| `blp`                   |   539 | nothing that refers to it           |
-| `m2`                    |   269 | their own bytes name nothing        |
-| `chunked, unrecognised` |   207 | nothing                             |
-| `skin`                  |   171 | their models are unnamed            |
-| `empty`                 |    30 | nothing — the files are zero length |
-| `mp3`                   |    10 | sound                               |
-| unknown                 |     5 | nothing recognises the bytes        |
+| kind        | count | what could reach it                             |
+|-------------|------:|-------------------------------------------------|
+| `blp`       |   542 | nothing that refers to it                       |
+| `m2`        |   269 | their own bytes name nothing                    |
+| `skin`      |   170 | their models are unnamed                        |
+| `mp3`       |    10 | the spells that play them, which no route reads |
+| unknown     |     5 | two are the client's own name lists             |
+| `wmo group` |     1 | no root that could be read lists it             |
 
 **⭐ Every parent left is silent.** The two routes that read a file for what it says about itself have taken everything
-they can: not one of the 269 models carries a name. No world model of either kind survives in that list, which is the
-check that the routes reading them are complete.
+they can: not one of the 269 models carries a name, and no world-model root survives in that list.
 
 **That was the ceiling for every route that follows a reference, and it is why the last route follows none.** What
 remains is not unreachable, it is unreferenced — so `neighbours` names it by the art it was delivered beside instead. It
-claims **2,239 rows** on a `--network` run, which is what carries the walk from 97.3% to 99.0%. ⚠ Measured local-only it
-claims 631, and that figure describes the install rather than the route: a walk can only classify a file it can read,
-and the install held 853 of the 3,470 unnamed at the time.
+claims **2,512 rows** on a `--network` run, which is what carries the walk from 97.4% to 99.2%. ⚠ A local-only run
+claims far fewer, and that figure describes the install rather than the route: a walk can only classify a file it can
+read.
 
-**⚠ Not one of the 1,231 that remain is on disk.** Everything this install holds is named, so the remainder can only be
-classified over the network, and a route reaching it would have to do the same.
+**The ten sounds are the ones worth a route.** `23000001` to `23000010` are what the client's ten `Play Harp` spells
+play, and they are the only custom files any shipped pack carries.
 
 **⛔ A neighbour must identify something, or it says nothing.** The derived buckets come in two shapes: per-parent
 (`epsilon/texture/<model>`) and flat (`epsilon/model`, `epsilon/buildingtile`, `unknown`). Only the first can carry the
@@ -313,7 +316,7 @@ adjacency rows came out `epsilon/near/model/<fid>`.
 the first pass's `near/` names as buckets and spell the compounding literally as `near/near/`. Excluding what it
 produced is what makes a re-run idempotent: measured, the second run adds zero rows.
 
-**⚠ A local-only run reaches 91.8%, and the gap is not small.** Nine tenths of what an install lacks is exactly what the
+**⚠ A local-only run reaches 91.9%, and the gap is not small.** Nine tenths of what an install lacks is exactly what the
 file-reading routes want, so `--network` is not an optimisation here; it is most of the result.
 
 **The pipeline converges in one pass.** Re-running the walks that consume other routes' output against a complete result
@@ -332,8 +335,8 @@ referenced them and does not. That is what `neighbours` is for, and what its wea
 
 **⭐ The id space is itself evidence, and a map's own run is the sharpest form of it.** Prophecy Lordaeron's art occupies
 one unbroken stretch, `23,302,369`–`23,308,848`, across all three ways a map is named — its tiles, the models its
-terrain places, the textures it paints with. **92 unnamed files fall inside it**, and they are named after the map
-rather than after whichever parent folder happened to sit nearest, because a map says what a file is *for* while a
+terrain places, the textures it paints with. **996 files inside it have no other name**, and they are named after the
+map rather than after whichever parent folder happened to sit nearest, because a map says what a file is *for* while a
 folder named after a file id says nothing. ⚠ Two maps delivered together share a stretch — `classicazeroth` and
 `classickalimdor` do — so a file inside two runs is claimed by neither and falls through to the weaker rule.
 
@@ -348,7 +351,7 @@ Do not re-open these without new evidence; each cost a measurement.
 | `.lookup tiletexture`        | 201 terms, 144 returning a full page, **zero** results above the custom floor         |
 | every other client table     | `--referrers` over 836 tables: 10,152 of 11,152 unnamed are mentioned by none of them |
 | `.gob spawn`                 | fails for the display-carrying orphans, models and world-model roots alike            |
-| `GODI_Search`                | returns exactly the same 166,671 rows as the index walk; the ceiling is the catalogue |
+| `GODI_Search`                | returns exactly the same rows as the index walk; the ceiling is the catalogue         |
 | embedded paths in WMO or ADT | a chunk census finds no `MODN` and no `MOTX`: modern formats carry file ids only      |
 | a world model's doodads      | `MODI`/`MODD` across every named world model reference nothing unnamed                |
 | **a map's texture table**    | **`.tex` carries `TXVR`/`TXBT`/`TXMD` and no `TXFN`: 5.8 MB, zero unnamed ids**       |
@@ -358,10 +361,9 @@ file that would name a map's ground textures, and the largest unnamed block is t
 head read shows only its version chunk**, so the question can only be settled by reading it whole; the cap would have
 produced the same emptiness for a file that did name them.
 
-⛔ **The question to ask before adding another route is not "what fraction is named".** No shipped pack references a
-single custom file — every pack is built from wago's retail tables — so this supplement is preparation for an Epsilon
-pack that does not exist yet. Coverage here is a readiness measure, and a route reaching files that pack will never
-carry is worth nothing however elegant.
+⛔ **The question to ask before adding another route is not "what fraction is named".** The Epsilon pack ships ten custom
+files, the harp sounds of §6, and no other pack ships any. So coverage here is mostly a readiness measure, and a route
+reaching files that no pack will carry is worth nothing however elegant.
 
 ## 7. Vendoring
 
@@ -392,19 +394,20 @@ decision rather than a formality.
 
 ### What the current file holds
 
-The vendored file carries **127,277 rows**, reconstructed by a full `--network` run. Against the 95,410 it replaced:
-**31,867 added, none lost, 796 renamed.** The renames come in four shapes worth recognising, because a later run will
+The vendored file carries **131,515 rows**, reconstructed by a full `--network` run. Against the 127,277 it replaced:
+**4,238 added, none lost, 768 renamed.** The renames come in four shapes worth recognising, because a later run will
 produce more of the same:
 
-- **569 followed their parent into a better bucket** — a world-model group is named beside its root, so a root that
-  gains a truer name hands one to its groups. `epsilon/wmo/watertile_4_slime_000.wmo` became
-  `epsilon/watertile/watertile_4_slime_000.wmo` without the derived name itself changing.
-- **122 became file-id shaped**, which reads like a loss and is not. A group named `<root>_000.wmo` asserts that one
-  root owns it; reading more parents over the network shows three roots sharing that geometry — the building and its
-  alliance and horde variants — so the claim was withdrawn in favour of one that is true.
-- **104 changed which parent named them**, for the same reason: where several parents refer to one file the walk takes
-  the lowest-numbered it could read, so reading more of them changes the answer. This is the property `--vendor`
-  demands a full network run for.
-- **one fell from parentage to adjacency** — texture `19400081`, which no parent claimed this time and which
-  `neighbours` then named. It is the one rename that trades a stronger claim for a weaker one, and the `near/` bucket is
-  what makes that visible rather than silent.
+- **592 changed only the case of a letter**, because the client's object list now spells those names in lower case.
+- **142 took a name the object list gives them or their parent**, where they had been called a copy of something, a
+  neighbour of something, or by the name a model carries about itself. Most are roots the client has since emptied, so
+  `epsilon/reskin/6or_garrison_workshop_v1/19302301.wmo` became
+  `epsilon/emptywmo/emptywmo_6or_garrison_workshop_v1.wmo`.
+- **29 followed a parent or a neighbour** that was itself renamed, or that a lower-numbered one now precedes: where
+  several parents refer to one file the walk takes the lowest-numbered it could read.
+- **5 gained their file id**, which reads like a loss and is not. The object list now gives two files the same name, and
+  the id is what keeps the paths apart.
+
+**⚠ No rename traded a stronger claim for a weaker one, and one that does is a defect to trace before vendoring.** A run
+of this very update sent a transport ship and its groups from `reskin/` to `near/`. The ship still declared the retail
+one's id; the search for that retail root had stopped at the newest root the install happened to hold.

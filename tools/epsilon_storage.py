@@ -21,6 +21,7 @@ and why it is the default. Reading the rest costs one request per file.
 
 import struct
 import sys
+import threading
 import zlib
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -404,6 +405,31 @@ class EpsilonStorage:
         found = self.local.read(key)
         if found is not None:
             return found
+        try:
+            return decode_blte_prefix(self._head_blob(key, cap))
+        except LookupError, OSError, ValueError:
+            return None
+
+    def _head_blob(self, key: bytes, cap: int) -> bytes:
+        """The start of a container, asked of the service once and then kept.
+
+        Several routes read the same heads one after another, and a run that
+        dies partway would otherwise ask for all of them again. Kept under the
+        encoding key, which addresses the content, so a kept head cannot go
+        stale. A container already fetched whole answers as well.
+
+        Args:
+            key: the encoding key of the file wanted.
+            cap: how many container bytes to ask for.
+
+        Returns:
+            The container's bytes up to the cap, or all of them.
+        """
+        whole = self.remote.cache / f"{key.hex()}.blte"
+        kept = self.remote.cache / f"{key.hex()}.{cap}.head"
+        for held in (whole, kept):
+            if held.exists():
+                return held.read_bytes()
         # Deliberately does NOT locate a key it has not been given. Finding one
         # reads every index the install keeps, and a reader that does that per
         # call turns a wide fetch into eighteen hundred file reads per worker.
@@ -411,20 +437,25 @@ class EpsilonStorage:
         # first; without that this takes the loose address, which costs a
         # request more but only for the files nobody located.
         where = self._located.get(key)
-        try:
-            if where is not None:
-                self._located[key] = where
-                end = where.offset + min(where.size, cap) - 1
-                blob = self.remote._get(  # pylint: disable=protected-access
-                    self.remote.cdn.data_url(where.archive), headers={"Range": f"bytes={where.offset}-{end}"}
-                )
-            else:
-                blob = self.remote._get(  # pylint: disable=protected-access
-                    self.remote.cdn.data_url(key.hex()), headers={"Range": f"bytes=0-{cap - 1}"}
-                )
-        except LookupError, OSError, ValueError:
-            return None
-        return decode_blte_prefix(blob)
+        if where is not None:
+            address, first, size = where.archive, where.offset, min(where.size, cap)
+        else:
+            address, first, size = key.hex(), 0, cap
+        blob = self.remote._get(  # pylint: disable=protected-access
+            self.remote.cdn.data_url(address), headers={"Range": f"bytes={first}-{first + size - 1}"}
+        )
+        if blob[:4] == b"BLTE":
+            # Named for the worker, because two file ids can share one content
+            # and so be fetched by two workers at once.
+            scratch = kept.with_name(f"{kept.name}.{threading.get_ident()}.part")
+            scratch.write_bytes(blob)
+            try:
+                scratch.replace(kept)
+            except PermissionError:
+                # Windows refuses to replace a file another worker is reading,
+                # which means that worker already has the same bytes in place.
+                scratch.unlink()
+        return blob
 
 
 def decode_blte_prefix(blob: bytes) -> bytes:
