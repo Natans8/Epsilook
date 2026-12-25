@@ -4,8 +4,8 @@
     "format": 73,
     "version": "8.3.7.35662",
     "label": "Battle for Azeroth 8.3.7",
-    "built": "2026-11-07",
-    "listfileTag": "202611061033",
+    "built": "2026-12-25",
+    "listfileTag": "202612241749",
     "tdbTag": "TDB837.20101",
     "absentTables": ["ItemXItemEffect", "SpellVisualScreenEffect"],
     "degradedSections": {
@@ -139,7 +139,7 @@
     }
   },
   "modules": {
-    "core": {"file": "data/modules/core-15f52273d856.json.gz", "bytes": 8638062},
+    "core": {"file": "data/modules/core-ed701a202445.json.gz", "bytes": 8638024},
     "universal": {"file": "data/modules/universal-cf9712103d07.json.gz", "bytes": 41770},
     "sky": {"file": "data/modules/sky-bd2275f45ba0.json.gz", "bytes": 281828}
   },

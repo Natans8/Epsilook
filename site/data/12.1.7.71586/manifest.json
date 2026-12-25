@@ -1,0 +1,128 @@
+{
+  "pack": "12.1.7.71586",
+  "meta": {
+    "format": 73,
+    "version": "12.1.7.71586",
+    "label": "Midnight 12.1.7",
+    "built": "2026-12-25",
+    "listfileTag": "202612241749",
+    "tdbTag": "TDB1210.26091",
+    "absentTables": [],
+    "degradedSections": {},
+    "counts": {"animKitAnims": 28888, "animKitAnimBoneset": 7099, "animEmotes": 1776, "icons": 14654, "files": 70190, "gobModels": 16382, "creatures": 36718, "morphs": 3087, "creatureDisplays": 36951, "displaySkins": 21514, "mounts": 1736, "shapeshiftDisplays": 25, "summons": 22689, "factionNames": 102, "objects": 1484, "expansion.vanilla": 5806, "expansion.tbc": 14545, "expansion.wotlk": 16588, "expansion.cata": 23742, "expansion.mop": 15302, "expansion.wod": 42542, "expansion.legion": 57041, "expansion.bfa": 51057, "expansion.shadowlands": 49163, "expansion.dragonflight": 50659, "expansion.tww": 49100, "expansion.midnight": 28800, "expansion.unknown": 16038, "fxChains": 5706, "dissolves": 1297, "glows": 4152, "shadowies": 603, "gradients": 448, "ghostMats": 632, "tints": 2749, "spellAttrs.actionsduringchannel": 1169, "spellAttrs.auraisdebuff": 28371, "spellAttrs.preventsanim": 1012, "spellAttrs.tracktargetinchannel": 4269, "spellAttrs.unbreakablechannel": 1059, "spellTimeline": 34141, "timeline.velocity": 25342, "timeline.delay": 8745, "timeline.launch": 422, "spellDelivery": 91376, "delivery.casttime": 75539, "delivery.channelled": 20833, "delivery.both": 4996, "delivery.breaksOnMove": 9797, "delivery.instant": 329007, "spellRanges": 195000, "range.bands": 150, "range.unlimited": 45404, "range.minimum": 1614, "range.melee": 9004, "range.weapon": 526, "range.self": 225383, "areas": 4932, "keybinds": 128, "linkKinds": 210, "implicitTargets": 133, "selectors": 1029, "selectorVocabularies": 1214, "referenceNames": 68115, "effectAmounts": 285669, "effectAmountLevel": 90, "spellCones": 6858, "missileMotions": 1555, "items": 825, "namedItems": 533, "spellModels": 527370, "spellDisplayModels": 3240, "spellItemModels": 1919, "spellWeaponModels": 807, "spellMissileMotions": 22047, "spellMounts": 1770, "spellSounds": 1363443, "spellAnimKits": 81278, "spellVisualAnims": 176282, "spellReplaceAnims": 4575, "spellPassengerAnims": 2165, "spellFx": 28805, "spellDissolves": 4069, "spellScreens": 4195, "spellGlows": 6439, "spellShadowies": 1709, "spellGhostMats": 900, "spellTints": 7610, "spellDesaturates": 641, "spellTransparencies": 2320, "spellFreezes": 670, "spellCamos": 75, "spellMorphs": 4375, "spellShapeshifts": 136, "spellScales": 4967, "spellSummons": 25281, "spellObjects": 1751, "spellMechanics": 608473, "spellLinks": 93624, "spellAreas": 102045, "spellInvis": 861, "invisChannels": 37, "spellDetects": 1284, "spellVehicles": 341, "spellSpeeds": 8382, "spellKeybinds": 215, "screens": 1117, "screens.sky": 595, "screens.music": 133, "screens.ambience": 355, "screens.hour": 227, "zoneMusic": 61, "ambiences": 169, "skyboxes": 429, "skySpells": 667, "skyPresets": 3761, "skyRamps": 19935, "soundKitNames": 27826, "soundTypes": 32, "spellSources": 42144, "questNames": 8156, "spells": 420383, "spellFlavours": 1689, "spellDescriptions": 194435, "descriptionTexts": 113469, "spellEncounterNotes": 751, "spellAuraTexts": 88424, "auraTexts": 51090, "encounterTexts": 635, "vehicles": 279, "vehicleSeats": 492, "spellVehicleAnims": 107, "spellVehicleAnimKits": 64},
+    "domains": {
+      "timeline.velocity": {"n": 25342, "min": 0.1, "max": 7000.0, "distinct": 105, "mean": 29.7113, "median": 24.0, "p1": 2.0, "p99": 100.0, "clipped": true, "step": 0.1, "mode": 20.0, "modeShare": 0.1207, "signed": false, "sentinels": 0, "ui": "range", "unit": "yd/s"},
+      "timeline.delay": {"n": 8745, "min": 10, "max": 300000, "distinct": 105, "mean": 2097.6864, "median": 2000, "p1": 150, "p99": 8000, "clipped": true, "step": 10, "mode": 1000, "modeShare": 0.2045, "signed": false, "sentinels": 0, "ui": "range", "unit": "ms"},
+      "timeline.launch": {"n": 422, "min": 30, "max": 12000, "distinct": 42, "mean": 998.9289, "median": 500, "p1": 60, "p99": 5000, "clipped": true, "step": 10, "mode": 200, "modeShare": 0.1896, "signed": false, "sentinels": 0, "ui": "range", "unit": "ms"},
+      "casttime": {"n": 75539, "min": 1, "max": 600000, "distinct": 148, "mean": 2431.8719, "median": 2000, "p1": 250, "p99": 10000, "clipped": true, "step": 4, "mode": 2000, "modeShare": 0.2882, "signed": false, "sentinels": 0, "ui": "range", "unit": "ms"},
+      "channel": {"n": 11810, "min": 1, "max": 86400000, "distinct": 152, "mean": 167788.1137, "median": 6000, "p1": 1000, "p99": 600000, "clipped": true, "step": 40, "mode": 5000, "modeShare": 0.1412, "signed": false, "sentinels": 7894, "ui": "range", "unit": "ms"},
+      "range": {"n": 149596, "min": 0.1, "max": 2000.0, "distinct": 67, "mean": 87.834, "median": 50.0, "p1": 5.0, "p99": 1000.0, "clipped": true, "step": 0.1, "mode": 100.0, "modeShare": 0.3258, "signed": false, "sentinels": 45404, "ui": "range", "unit": "yd"},
+      "count.model": {"n": 196467, "min": 1, "max": 183, "distinct": 59, "mean": 2.6843, "median": 2, "p1": 1, "p99": 9, "clipped": true, "step": 1, "mode": 1, "modeShare": 0.3869, "signed": false, "sentinels": 0, "ui": "range"},
+      "count.sound": {"n": 181752, "min": 1, "max": 629, "distinct": 108, "mean": 7.5017, "median": 5, "p1": 1, "p99": 36, "clipped": true, "step": 1, "mode": 1, "modeShare": 0.2045, "signed": false, "sentinels": 0, "ui": "range"},
+      "count.anim": {
+        "n": 58877,
+        "min": 1,
+        "max": 56,
+        "distinct": 20,
+        "mean": 1.3805,
+        "median": 1,
+        "p1": 1,
+        "p99": 4,
+        "clipped": true,
+        "step": 1,
+        "mode": 1,
+        "modeShare": 0.7794,
+        "signed": false,
+        "sentinels": 0,
+        "ui": "picker",
+        "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 21, 25, 26, 34, 50, 52, 55, 56]
+      },
+      "count.fx": {
+        "n": 12454,
+        "min": 1,
+        "max": 21,
+        "distinct": 19,
+        "mean": 2.3129,
+        "median": 2,
+        "p1": 1,
+        "p99": 9,
+        "clipped": true,
+        "step": 1,
+        "mode": 1,
+        "modeShare": 0.4965,
+        "signed": false,
+        "sentinels": 0,
+        "ui": "picker",
+        "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21]
+      },
+      "desaturate": {
+        "n": 641,
+        "min": 5,
+        "max": 100,
+        "distinct": 21,
+        "mean": 78.1061,
+        "median": 80,
+        "p1": 20,
+        "p99": 100,
+        "clipped": true,
+        "step": 1,
+        "mode": 100,
+        "modeShare": 0.454,
+        "signed": false,
+        "sentinels": 0,
+        "ui": "picker",
+        "values": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 66, 70, 75, 80, 85, 90, 95, 100],
+        "unit": "%"
+      },
+      "transparency": {"n": 2320, "min": 1, "max": 100, "distinct": 37, "mean": 50.7371, "median": 50, "p1": 10, "p99": 100, "clipped": true, "step": 1, "mode": 30, "modeShare": 0.2711, "signed": false, "sentinels": 0, "ui": "range", "unit": "%"},
+      "scale": {"n": 4967, "min": -9999.0, "max": 1500.0, "distinct": 133, "mean": 29.6978, "median": 20.0, "p1": -95.0, "p99": 400.0, "clipped": true, "step": 0.1, "mode": 20.0, "modeShare": 0.1363, "signed": true, "sentinels": 0, "ui": "range", "unit": "%"},
+      "count.mech": {"n": 420209, "min": 1, "max": 32, "distinct": 32, "mean": 1.448, "median": 1, "p1": 1, "p99": 5, "clipped": true, "step": 1, "mode": 1, "modeShare": 0.7195, "signed": false, "sentinels": 0, "ui": "range"},
+      "invis": {"n": 861, "min": 0, "max": 37, "distinct": 37, "mean": 8.9849, "median": 7, "p1": 0, "p99": 37, "clipped": false, "step": 1, "mode": 4, "modeShare": 0.2114, "signed": false, "sentinels": 0, "ui": "range"},
+      "speed": {"n": 8382, "min": -1000.0, "max": 1200.0, "distinct": 147, "mean": 19.0981, "median": 10.0, "p1": -95.0, "p99": 300.0, "clipped": true, "step": 0.2, "mode": -50.0, "modeShare": 0.157, "signed": true, "sentinels": 0, "ui": "range", "unit": "%"},
+      "hops": {"n": 608473, "min": -10, "max": 1000, "distinct": 26, "mean": 0.0155, "median": 0, "p1": 0, "p99": 0, "clipped": true, "step": 1, "mode": 0, "modeShare": 0.9974, "signed": true, "sentinels": 0, "ui": "range"},
+      "every": {"n": 257456, "min": 0, "max": 604800000, "distinct": 220, "mean": 3165.2599, "median": 0, "p1": 0, "p99": 10000, "clipped": true, "step": 1, "mode": 0, "modeShare": 0.8364, "signed": false, "sentinels": 0, "ui": "range", "unit": "ms"},
+      "seat": {
+        "n": 279,
+        "min": 1,
+        "max": 8,
+        "distinct": 8,
+        "mean": 1.7634,
+        "median": 1,
+        "p1": 1,
+        "p99": 8,
+        "clipped": false,
+        "step": 1,
+        "mode": 1,
+        "modeShare": 0.7384,
+        "signed": false,
+        "sentinels": 0,
+        "ui": "picker",
+        "values": [1, 2, 3, 4, 5, 6, 7, 8]
+      }
+    }
+  },
+  "modules": {
+    "core": {"file": "data/modules/core-f0059a38d606.json.gz", "bytes": 17519730},
+    "universal": {"file": "data/modules/universal-cf9712103d07.json.gz", "bytes": 41770},
+    "sky": {"file": "data/modules/sky-786dc8a9c053.json.gz", "bytes": 414279}
+  },
+  "locales": {
+    "enUS": {
+      "names": {"file": "data/modules/names-d3b5ad71058b.json.gz", "bytes": 2918494},
+      "text": {"file": "data/modules/text-d7ed9af023fd.json.gz", "bytes": 4642202}
+    },
+    "ruRU": {
+      "names": {"file": "data/modules/names-45531dd79dbe.json.gz", "bytes": 3971628},
+      "text": {"file": "data/modules/text-7d3a23e04670.json.gz", "bytes": 6040886}
+    },
+    "frFR": {
+      "names": {"file": "data/modules/names-c3cc1ea9d609.json.gz", "bytes": 3338139},
+      "text": {"file": "data/modules/text-c90fd964e38b.json.gz", "bytes": 5270693}
+    },
+    "esES": {
+      "names": {"file": "data/modules/names-44b2d31fd7bb.json.gz", "bytes": 3286538},
+      "text": {"file": "data/modules/text-d4b587d09235.json.gz", "bytes": 4943599}
+    }
+  },
+  "absentSections": []
+}

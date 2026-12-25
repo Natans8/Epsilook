@@ -3,15 +3,15 @@
     "id": "1.15.9.70576",
     "label": "Vanilla Classic 1.15.9",
     "file": "data/1.15.9.70576/manifest.json",
-    "built": "2026-11-07",
-    "hash": "769448cdd0"
+    "built": "2026-12-25",
+    "hash": "be3d671e68"
   },
   {
     "id": "1.60.1.70790",
     "label": "Forever 1.60.1",
     "file": "data/1.60.1.70790/manifest.json",
-    "built": "2026-11-07",
-    "hash": "0bcf830270"
+    "built": "2026-12-25",
+    "hash": "06340b8677"
   },
   {
     "id": "2.5.6.70577",
@@ -38,8 +38,8 @@
     "id": "5.5.4.70631",
     "label": "MoP Classic 5.5.4",
     "file": "data/5.5.4.70631/manifest.json",
-    "built": "2026-11-07",
-    "hash": "f0bee1555b"
+    "built": "2026-12-25",
+    "hash": "205d927ec4"
   },
   {
     "id": "7.3.5.26972",
@@ -52,58 +52,58 @@
     "id": "8.3.7.35662",
     "label": "Battle for Azeroth 8.3.7",
     "file": "data/8.3.7.35662/manifest.json",
-    "built": "2026-11-07",
-    "hash": "84229b8c57"
+    "built": "2026-12-25",
+    "hash": "cb574edc1e"
   },
   {
     "id": "9.2.7-epsilon.45745",
     "label": "Epsilon 9.2.7",
     "file": "data/9.2.7-epsilon.45745/manifest.json",
-    "built": "2026-11-07",
-    "hash": "da08b5b01c",
+    "built": "2026-12-25",
+    "hash": "b874a8c564",
     "default": true
   },
   {
     "id": "9.2.7.45745",
     "label": "Shadowlands 9.2.7",
     "file": "data/9.2.7.45745/manifest.json",
-    "built": "2026-11-07",
-    "hash": "a9ecbcd2be"
+    "built": "2026-12-25",
+    "hash": "54828f39c4"
   },
   {
     "id": "10.2.7.55664",
     "label": "Dragonflight 10.2.7",
     "file": "data/10.2.7.55664/manifest.json",
-    "built": "2026-11-07",
-    "hash": "c954fb8bab"
+    "built": "2026-12-25",
+    "hash": "4cb468a51b"
   },
   {
     "id": "11.2.7.65299",
     "label": "The War Within 11.2.7",
     "file": "data/11.2.7.65299/manifest.json",
-    "built": "2026-11-07",
-    "hash": "65e49109e2"
-  },
-  {
-    "id": "12.1.5-ptr2.70340",
-    "label": "Midnight PTR 2 12.1.5",
-    "file": "data/12.1.5-ptr2.70340/manifest.json",
-    "built": "2026-11-07",
-    "hash": "d78dc00974",
-    "hidden": true
+    "built": "2026-12-25",
+    "hash": "c63a69a05b"
   },
   {
     "id": "12.1.7-ptr.70740",
     "label": "Midnight PTR 12.1.7",
     "file": "data/12.1.7-ptr.70740/manifest.json",
-    "built": "2026-11-07",
-    "hash": "a829ec6955"
+    "built": "2026-12-25",
+    "hash": "57c8f9b696",
+    "hidden": true
   },
   {
-    "id": "12.1.5.70783",
-    "label": "Midnight 12.1.5",
-    "file": "data/12.1.5.70783/manifest.json",
-    "built": "2026-11-07",
-    "hash": "0b943c5adc"
+    "id": "12.1.7.71586",
+    "label": "Midnight 12.1.7",
+    "file": "data/12.1.7.71586/manifest.json",
+    "built": "2026-12-25",
+    "hash": "be7c6632b8"
+  },
+  {
+    "id": "12.2.0-ptr2.71601",
+    "label": "Midnight PTR 2 12.2.0",
+    "file": "data/12.2.0-ptr2.71601/manifest.json",
+    "built": "2026-12-25",
+    "hash": "092b677acc"
   }
 ]

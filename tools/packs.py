@@ -294,7 +294,7 @@ PACKS: tuple[Pack, ...] = (
     Pack("vanilla", "Vanilla Classic", "wow_classic_era", "1.15.9.70576", tracked=True),
     Pack("tbc", "TBC Classic", "wow_anniversary", "2.5.6.70577", tracked=True),
     Pack("mop", "MoP Classic", "wow_classic", "5.5.4.70631", tracked=True),
-    Pack("midnight", "Midnight", "wow", "12.1.5.70783", tracked=True),
+    Pack("midnight", "Midnight", "wow", "12.1.7.71586", tracked=True),
     # Vanilla's world on a modern client, with content of its own: the patch is
     # 1.x while the build number runs with retail's. It shares a build with
     # nothing, so it carries no mark, and no TDB covers it, so it ships without
@@ -316,7 +316,7 @@ PACKS: tuple[Pack, ...] = (
     # The condition is the shared build, not the roster row: move one to a
     # build of its own and the modules diverge with it, needing no edit here.
     Pack("midnight-ptr", "Midnight PTR", "wowt", "12.1.7.70740", tracked=True),
-    Pack("midnight-ptr2", "Midnight PTR 2", "wowxptr", "12.1.5.70340", tracked=True),
+    Pack("midnight-ptr2", "Midnight PTR 2", "wowxptr", "12.2.0.71601", tracked=True),
     # Lines that moved on, and pinned retail. Historical artifacts: their build
     # is final, so untracked rather than polling a line that would answer
     # about a different expansion entirely.

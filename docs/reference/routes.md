@@ -150,7 +150,7 @@ flowchart LR
 |-------------|--------|------------:|----------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
 | `iconNames` | core   | 9,847 icons | [`icons`](#icons)                                                                                  | Each distinct icon name, the key the icon CDN serves it under.             |
 | `iconFids`  | core   |             | [`icons`](#icons)                                                                                  | The file id behind each icon name, parallel to iconNames.                  |
-| `files`     | core   |      40,786 | [`references`](#references), [`paths`](#paths), [`declared`](#declared), and [`visuals`](#visuals) | Every asset the build references, its path, and the object that places it. |
+| `files`     | core   |      40,833 | [`references`](#references), [`paths`](#paths), [`declared`](#declared), and [`visuals`](#visuals) | Every asset the build references, its path, and the object that places it. |
 
 ### entities family
 
@@ -237,7 +237,7 @@ flowchart LR
 | `creatureRanks`         | universal          |             | nothing derived                                                                 | The word for each creature rank, from normal up to world boss.                                  |
 | `morphs`                | core, per language |       2,419 | [`effects`](#effects) and [`creatures`](#creatures)                             | The name of each creature a spell morphs into.                                                  |
 | `creatureDisplays`      | core               |      27,545 | [`displays`](#displays)                                                         | The displays each morphed or summoned creature can wear, and their models.                      |
-| `displaySkins`          | core               |      13,752 | [`references`](#references) and [`creatures`](#creatures)                       | The textures each named creature display paints over its model.                                 |
+| `displaySkins`          | core               |      13,760 | [`references`](#references) and [`creatures`](#creatures)                       | The textures each named creature display paints over its model.                                 |
 | `mounts`                | core, per language |         994 | [`mounts`](#mounts) and [`references`](#references)                             | Each reached mount display's name and model file.                                               |
 | `shapeshifts`           | core, per language |             | [`effects`](#effects) and [`forms`](#forms)                                     | The name of each shapeshift form a spell reaches.                                               |
 | `shapeshiftDisplays`    | core               |          18 | [`displays`](#displays)                                                         | The models each shapeshift form can wear.                                                       |

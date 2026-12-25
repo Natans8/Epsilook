@@ -4,8 +4,8 @@
     "format": 73,
     "version": "9.2.7.45745",
     "label": "Shadowlands 9.2.7",
-    "built": "2026-11-07",
-    "listfileTag": "202611061033",
+    "built": "2026-12-25",
+    "listfileTag": "202612241749",
     "tdbTag": "TDB927.22111",
     "absentTables": [],
     "degradedSections": {},
@@ -137,7 +137,7 @@
     }
   },
   "modules": {
-    "core": {"file": "data/modules/core-5b0dba8b182c.json.gz", "bytes": 10759616},
+    "core": {"file": "data/modules/core-043f5ad90941.json.gz", "bytes": 10759862},
     "universal": {"file": "data/modules/universal-cf9712103d07.json.gz", "bytes": 41770},
     "sky": {"file": "data/modules/sky-c570ad276f1e.json.gz", "bytes": 306515}
   },
