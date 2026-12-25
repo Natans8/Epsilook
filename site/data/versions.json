@@ -31,8 +31,8 @@
     "id": "5.5.4.70631",
     "label": "MoP Classic 5.5.4",
     "file": "data/5.5.4.70631/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "e767f57235"
+    "built": "2026-12-25",
+    "hash": "8b05ca94c0"
   },
   {
     "id": "7.3.5.26972",
@@ -45,36 +45,36 @@
     "id": "8.3.7.35662",
     "label": "Battle for Azeroth 8.3.7",
     "file": "data/8.3.7.35662/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "a0e46bd0f2"
+    "built": "2026-12-25",
+    "hash": "42e6b5697a"
   },
   {
     "id": "9.2.7.45745",
     "label": "Shadowlands 9.2.7",
     "file": "data/9.2.7.45745/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "d1be1bd8e0",
+    "built": "2026-12-25",
+    "hash": "48fa452349",
     "default": true
   },
   {
     "id": "10.2.7.55664",
     "label": "Dragonflight 10.2.7",
     "file": "data/10.2.7.55664/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "3581443a68"
+    "built": "2026-12-25",
+    "hash": "da54321b6d"
   },
   {
     "id": "11.2.7.65299",
     "label": "The War Within 11.2.7",
     "file": "data/11.2.7.65299/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "a3f1d73aab"
+    "built": "2026-12-25",
+    "hash": "e1ed817c9f"
   },
   {
-    "id": "12.1.5.70783",
-    "label": "Midnight 12.1.5",
-    "file": "data/12.1.5.70783/spelldata.json.gz",
-    "built": "2026-11-05",
-    "hash": "414c1d69be"
+    "id": "12.1.7.71586",
+    "label": "Midnight 12.1.7",
+    "file": "data/12.1.7.71586/spelldata.json.gz",
+    "built": "2026-12-25",
+    "hash": "a2fd4be7e4"
   }
 ]

@@ -178,7 +178,7 @@ PACKS: tuple[Pack, ...] = (
     Pack("vanilla", "Vanilla Classic", "wow_classic_era", "1.15.9.70576"),
     Pack("tbc", "TBC Classic", "wow_anniversary", "2.5.6.70577"),
     Pack("mop", "MoP Classic", "wow_classic", "5.5.4.70631"),
-    Pack("midnight", "Midnight", "wow", "12.1.5.70783"),
+    Pack("midnight", "Midnight", "wow", "12.1.7.71586"),
     # Lines that moved on, and pinned retail. Historical artifacts: their build
     # is final, so FROZEN rather than a product that would answer about a
     # different expansion entirely.
